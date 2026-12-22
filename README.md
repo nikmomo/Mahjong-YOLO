@@ -16,7 +16,7 @@ This project implements mahjong tile recognition using YOLOv11, capable of:
 
 ```
 ├── models/                          # Trained models organized by size
-│   ├── nano/                        # YOLOv11n models (fastest, lowest accuracy)
+│   ├── nano/                        # YOLO26n (new) and YOLOv11n models (fastest)
 │   ├── small/                       # YOLOv11s models (balanced speed/accuracy)
 │   ├── medium/                      # YOLOv11m models (good accuracy)
 │   ├── large/                       # YOLOv11l models (high accuracy)
@@ -44,6 +44,24 @@ This project implements mahjong tile recognition using YOLOv11, capable of:
 ```
 
 ## 🚀 Model Variants
+
+### New: YOLO26n (December 2026)
+
+`models/nano/mahjong-yolo26n.pt` / `models/nano/mahjong-yolo26n.onnx` is a new nano model, retrained on a larger, reviewed dataset. It keeps the same 38 classes and class order as `trained_models_v2/`.
+
+Both nano models scored on the same held-out test split (80 photos, 640x640):
+
+| Model | mAP50 | mAP50-95 | Precision | Recall | Size (MB) |
+|-------|-------|----------|-----------|--------|-----------|
+| **YOLO26n** (`models/nano/mahjong-yolo26n.pt`) | **0.910** | **0.710** | **0.935** | **0.817** | 5.5 |
+| YOLOv11n (`trained_models_v2/yolo11n_best.pt`) | 0.794 | 0.593 | 0.907 | 0.709 | 5.5 |
+
+This test split is different from (and harder than) the one behind the table below, so the two tables are not comparable.
+
+- The `.pt` file needs a recent `ultralytics` release with YOLO26 support (trained with 8.4.225).
+- The ONNX file takes `[1, 3, 640, 640]` RGB input scaled to 0-1 (letterbox the photo, do not stretch it) and returns `[1, 42, 8400]`: 4 box values (cx, cy, w, h) + 38 class scores. NMS is not included.
+- Works best on photos of a hand. Small tiles in full-table photos, photos of a screen, and unusual tile fonts are weaker.
+- The model was trained with Ultralytics, and its metadata carries Ultralytics' AGPL-3.0 license notice.
 
 ### Currently Available Trained Models
 
@@ -91,7 +109,7 @@ pip install jupyter notebook albumentations numpy
 from ultralytics import YOLO
 
 # Load a trained model
-model = YOLO('trained_models_v2/yolo11m_best.pt')
+model = YOLO('models/nano/mahjong-yolo26n.pt')
 
 # Run inference on an image
 results = model.predict('path/to/mahjong/image.jpg')
