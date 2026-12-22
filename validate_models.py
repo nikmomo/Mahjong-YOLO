@@ -47,8 +47,7 @@ def main():
     # Model files to validate
     model_files = [
         f'{models_dir}/yolo11n_best.pt',
-        f'{models_dir}/yolo11s_best.pt',
-        f'{models_dir}/yolo11m_best.pt'
+        'models/nano/mahjong-yolo26n.pt'
     ]
 
     results = []

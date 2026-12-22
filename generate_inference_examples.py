@@ -187,8 +187,7 @@ def main():
     models = {}
     model_files = {
         'YOLOv11n': 'trained_models_v2/yolo11n_best.pt',
-        'YOLOv11s': 'trained_models_v2/yolo11s_best.pt',
-        'YOLOv11m': 'trained_models_v2/yolo11m_best.pt'
+        'YOLO26n': 'models/nano/mahjong-yolo26n.pt'
     }
 
     print("📦 Loading trained models...")

@@ -101,7 +101,7 @@ def main():
 
     try:
         from ultralytics import YOLO
-        model_path = 'trained_models_v2/yolo11m_best.pt'
+        model_path = 'models/nano/mahjong-yolo26n.pt'
         if os.path.exists(model_path):
             model = YOLO(model_path)
             model_names = model.names
