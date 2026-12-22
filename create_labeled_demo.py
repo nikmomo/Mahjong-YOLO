@@ -146,7 +146,7 @@ def create_labeled_demo(image_path, model, output_path, conf_threshold=0.3):
         # Add comprehensive statistics
         avg_conf = confidence_sum / detection_count if detection_count > 0 else 0
 
-        stats_text = f'Model: YOLOv11m (Best Recall)\n'
+        stats_text = f'Model: YOLO26n\n'
         stats_text += f'Total Detections: {detection_count}\n'
         stats_text += f'Average Confidence: {avg_conf:.3f}\n'
         stats_text += f'Confidence Threshold: {conf_threshold}'
@@ -210,8 +210,8 @@ def main():
     """Create labeled demo image"""
     print("🎯 Creating labeled detection demo...")
 
-    # Load YOLOv11m model (better recall for finding all tiles)
-    model_path = 'trained_models_v2/yolo11m_best.pt'
+    # Load YOLO26n model
+    model_path = 'models/nano/mahjong-yolo26n.pt'
 
     if not os.path.exists(model_path):
         print(f"❌ Model not found: {model_path}")
@@ -219,7 +219,7 @@ def main():
 
     try:
         model = YOLO(model_path)
-        print(f"✅ Loaded YOLOv11m model")
+        print(f"✅ Loaded YOLO26n model")
     except Exception as e:
         print(f"❌ Failed to load model: {e}")
         return False

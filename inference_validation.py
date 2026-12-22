@@ -174,7 +174,7 @@ def main():
     print("🔍 Running comprehensive inference validation...")
 
     # Configuration
-    model_path = 'trained_models_v2/yolo11m_best.pt'
+    model_path = 'models/nano/mahjong-yolo26n.pt'
     test_images_dir = 'notebooks/data/processed/test/images'
     test_labels_dir = 'notebooks/data/processed/test/labels'
     output_dir = Path('inference_validation')
